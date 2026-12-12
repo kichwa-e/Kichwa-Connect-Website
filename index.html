@@ -3,45 +3,208 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kichwa Connect</title>
+  <title>Kichwa Connect | Fast Internet & Device Repairs</title>
   <style>
-    body {
+    * {
+      box-sizing: border-box;
       margin: 0;
-      font-family: system-ui, sans-serif;
+      padding: 0;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
       background: #0f172a;
       color: #f8fafc;
+      line-height: 1.6;
+    }
+
+    /* Navigation Bar */
+    nav {
+      position: sticky;
+      top: 0;
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid #1e293b;
+      padding: 1rem 2rem;
       display: flex;
-      justify-content: center;
+      justify-content: space-between;
       align-items: center;
-      min-height: 100vh;
+      z-index: 100;
+    }
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #38bdf8;
+      text-decoration: none;
+    }
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+    }
+    .nav-links a {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover {
+      color: #38bdf8;
+    }
+
+    /* Sections */
+    section {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 5rem 1.5rem;
+    }
+    h1, h2 {
+      color: #38bdf8;
+      margin-bottom: 1rem;
+    }
+
+    /* Hero */
+    .hero {
       text-align: center;
+      padding-top: 6rem;
+      padding-bottom: 6rem;
     }
-    .card {
-      max-width: 500px;
-      padding: 2rem;
-      background: #1e293b;
-      border-radius: 12px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    .hero h1 {
+      font-size: 2.5rem;
     }
-    h1 { margin-top: 0; color: #38bdf8; }
-    p { color: #cbd5e1; line-height: 1.6; }
-    a {
+    .hero p {
+      color: #cbd5e1;
+      max-width: 600px;
+      margin: 0 auto 2rem;
+      font-size: 1.1rem;
+    }
+    .btn {
       display: inline-block;
-      margin-top: 1rem;
       padding: 0.75rem 1.5rem;
       background: #38bdf8;
       color: #0f172a;
       text-decoration: none;
-      font-weight: bold;
+      font-weight: 700;
       border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: background 0.2s;
+    }
+    .btn:hover {
+      background: #7dd3fc;
+    }
+
+    /* About */
+    .card {
+      background: #1e293b;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.25rem;
+      margin-top: 1.5rem;
+    }
+    .service-item {
+      background: #0f172a;
+      padding: 1.25rem;
+      border-radius: 8px;
+      border: 1px solid #334155;
+    }
+    .service-item h3 {
+      color: #f8fafc;
+      margin-bottom: 0.5rem;
+      font-size: 1.05rem;
+    }
+    .service-item p {
+      color: #94a3b8;
+      font-size: 0.95rem;
+    }
+
+    /* Contact Form */
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+    label {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      margin-bottom: 0.25rem;
+      display: block;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 0.75rem;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      background: #0f172a;
+      color: #f8fafc;
+      font-family: inherit;
+      font-size: 1rem;
+    }
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: #38bdf8;
+    }
+    .contact-info {
+      margin-top: 1.5rem;
+      color: #94a3b8;
+      font-size: 0.95rem;
+    }
+    .contact-info a {
+      color: #38bdf8;
+      text-decoration: none;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: #64748b;
+      border-top: 1px solid #1e293b;
+      font-size: 0.9rem;
+    }
+
+    /* Floating WhatsApp Button */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background-color: #25d366;
+      color: #ffffff;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+      z-index: 1000;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+    .whatsapp-float:hover {
+      background-color: #20ba5a;
+      transform: scale(1.08);
+    }
+    .whatsapp-float svg {
+      width: 30px;
+      height: 30px;
+      fill: currentColor;
     }
   </style>
 </head>
 <body>
-  <div class="card">
-    <h1>Welcome to Kichwa Connect</h1>
-    <p>Connecting ideas, people, and innovation. Stay tuned as we build something great.</p>
-    <a href="#contact">Get in Touch</a>
-  </div>
-</body>
-</html>
+
+  <nav>
+    <a href="#home" class="logo">Kichwa Connect</a>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li>
