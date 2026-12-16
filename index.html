@@ -1,363 +1,1321 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Kichwa Connect provides fast internet solutions and reliable device repair services.">
-  <title>Kichwa Connect | Fast Internet & Device Repairs</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kichwa Connect Limited — Fast Wi-Fi, Pro Repairs &amp; Gaming in Nairobi</title>
+
+  <!-- Google Fonts: Space Grotesk (Display) & Plus Jakarta Sans (Body/UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Space Grotesk"', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            kichwa: {
+              DEFAULT: '#00B86B',
+              hover: '#009E5B',
+              forest: '#065F46',
+              mint: '#DCFCE7',
+              dark: '#0F172A',
+              surface: '#F8FAFC',
+            }
+          },
+          borderRadius: {
+            'bento': '20px',
+          }
+        }
+      }
+    };
+  </script>
+
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
     body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: #0f172a;
-      color: #f8fafc;
-      line-height: 1.6;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: #0F172A;
+      background-color: #FFFFFF;
+      overflow-x: hidden;
     }
 
-    nav {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
-      padding: 1rem 2rem;
-      background: rgba(15, 23, 42, 0.95);
-      border-bottom: 1px solid #1e293b;
-      backdrop-filter: blur(8px);
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Space Grotesk', sans-serif;
+      letter-spacing: -0.03em;
     }
 
-    .logo {
-      color: #38bdf8;
-      font-size: 1.25rem;
-      font-weight: 700;
-      text-decoration: none;
-      white-space: nowrap;
+    /* Smooth SPA View Transitions */
+    .view-section {
+      display: none;
+      animation: fadeSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
-
-    .nav-links {
-      display: flex;
-      gap: 1.5rem;
-      list-style: none;
-    }
-
-    .nav-links a {
-      color: #cbd5e1;
-      font-weight: 500;
-      text-decoration: none;
-      transition: color 0.2s;
-    }
-
-    .nav-links a:hover,
-    .nav-links a:focus-visible {
-      color: #38bdf8;
-    }
-
-    section {
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 5rem 1.5rem;
-      scroll-margin-top: 4.5rem;
-    }
-
-    h1,
-    h2 {
-      margin-bottom: 1rem;
-      color: #38bdf8;
-    }
-
-    .hero {
-      max-width: 100%;
-      min-height: 70vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      padding-top: 6rem;
-      padding-bottom: 6rem;
-    }
-
-    .hero h1 {
-      font-size: clamp(2.25rem, 6vw, 3.75rem);
-    }
-
-    .hero p {
-      max-width: 650px;
-      margin: 0 auto 2rem;
-      color: #cbd5e1;
-      font-size: 1.1rem;
-    }
-
-    .btn {
-      display: inline-block;
-      padding: 0.75rem 1.5rem;
-      background: #38bdf8;
-      color: #0f172a;
-      border: none;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 1rem;
-      font-weight: 700;
-      text-decoration: none;
-      transition: background 0.2s, transform 0.2s;
-    }
-
-    .btn:hover,
-    .btn:focus-visible {
-      background: #7dd3fc;
-      transform: translateY(-2px);
-    }
-
-    .card {
-      background: #1e293b;
-      padding: 2rem;
-      border-radius: 12px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
-    }
-
-    .card p {
-      color: #cbd5e1;
-    }
-
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 1.25rem;
-      margin-top: 1.5rem;
-    }
-
-    .service-item {
-      background: #0f172a;
-      padding: 1.25rem;
-      border: 1px solid #334155;
-      border-radius: 8px;
-    }
-
-    .service-item h3 {
-      margin-bottom: 0.5rem;
-      color: #f8fafc;
-      font-size: 1.05rem;
-    }
-
-    .service-item p {
-      color: #94a3b8;
-      font-size: 0.95rem;
-    }
-
-    form {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-      margin-top: 1.5rem;
-    }
-
-    label {
+    .view-section.active {
       display: block;
-      margin-bottom: 0.25rem;
-      color: #cbd5e1;
-      font-size: 0.9rem;
     }
 
-    input,
-    textarea {
-      width: 100%;
-      padding: 0.75rem;
-      background: #0f172a;
-      color: #f8fafc;
-      border: 1px solid #334155;
-      border-radius: 8px;
-      font-family: inherit;
-      font-size: 1rem;
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
-    textarea {
-      min-height: 140px;
-      resize: vertical;
-    }
-
-    input:focus,
-    textarea:focus {
-      outline: none;
-      border-color: #38bdf8;
-      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
-    }
-
-    .contact-info {
-      margin-top: 1.5rem;
-      color: #94a3b8;
-      font-size: 0.95rem;
-    }
-
-    .contact-info a {
-      color: #38bdf8;
-      text-decoration: none;
-    }
-
-    footer {
-      padding: 2rem;
-      color: #64748b;
-      border-top: 1px solid #1e293b;
-      font-size: 0.9rem;
-      text-align: center;
-    }
-
-    .whatsapp-float {
-      position: fixed;
-      right: 24px;
-      bottom: 24px;
-      z-index: 1000;
+    /* Infinite Horizontal Marquee */
+    .marquee-track {
       display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 56px;
-      height: 56px;
-      background: #25d366;
-      color: #fff;
-      border-radius: 50%;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
-      transition: background 0.2s, transform 0.2s;
+      width: max-content;
+      animation: marquee 28s linear infinite;
+    }
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
     }
 
-    .whatsapp-float:hover,
-    .whatsapp-float:focus-visible {
-      background: #20ba5a;
-      transform: scale(1.08);
+    /* Playful Floating Hero Animations */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    @keyframes floatDelayed {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .animate-float {
+      animation: floatSlow 5.2s ease-in-out infinite;
+    }
+    .animate-float-delayed {
+      animation: floatDelayed 6s ease-in-out 1.2s infinite;
     }
 
-    .whatsapp-float svg {
-      width: 30px;
-      height: 30px;
-      fill: currentColor;
+    /* Bento Card Hover Lift */
+    .bento-card {
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+    }
+    .bento-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 38px -15px rgba(15, 23, 42, 0.09);
+      border-color: #CBD5E1;
     }
 
-    @media (max-width: 640px) {
-      nav {
-        align-items: flex-start;
-        flex-direction: column;
-        padding: 0.85rem 1.25rem;
-      }
+    /* Accordion Smooth Expand */
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.32s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+      opacity: 0;
+    }
+    .accordion-item.open .accordion-content {
+      max-height: 280px;
+      opacity: 1;
+    }
+    .accordion-item.open .accordion-icon {
+      transform: rotate(45deg);
+    }
 
-      .nav-links {
-        width: 100%;
-        gap: 1rem;
-        justify-content: space-between;
-        flex-wrap: wrap;
-      }
-
-      section {
-        padding: 3.5rem 1.25rem;
-      }
-
-      .hero {
-        min-height: 65vh;
-      }
-
-      .whatsapp-float {
-        right: 16px;
-        bottom: 16px;
-      }
+    /* Subtle Dot Grid Background */
+    .bg-dot-pattern {
+      background-image: radial-gradient(#CBD5E1 1.2px, transparent 1.2px);
+      background-size: 22px 22px;
     }
   </style>
 </head>
-<body>
-  <nav aria-label="Main navigation">
-    <a href="#home" class="logo">Kichwa Connect</a>
-    <ul class="nav-links">
-      <li><a href="#home">Home</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a href="#services">Services</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-  </nav>
+<body class="antialiased selection:bg-kichwa-mint selection:text-kichwa-forest">
 
-  <main>
-    <section class="hero" id="home">
-      <h1>Fast Internet. Reliable Repairs.</h1>
-      <p>Stay connected and keep your devices running with dependable internet support and professional repair services.</p>
-      <a class="btn" href="#contact">Get in Touch</a>
-    </section>
+  <!-- ===================================================================== -->
+  <!-- STICKY MINIMAL NAVBAR                                                 -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-md border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between py-3.5">
+        <!-- Kichwa Connect Logo -->
+        <button onclick="navigateTo('home')" class="flex items-center gap-2.5 group focus:outline-none">
+          <div class="w-9 h-9 rounded-xl bg-kichwa flex items-center justify-center text-white shadow-sm group-hover:bg-kichwa-forest transition-colors duration-200">
+            <!-- Crisp Geometric Signal / Bolt Icon -->
+            <svg class="w-5 h-5 group-hover:scale-110 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" />
+            </svg>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="font-display font-bold text-lg sm:text-xl tracking-tight text-kichwa-dark">Kichwa Connect</span>
+            <span class="hidden sm:inline-block px-2 py-0.5 rounded-full bg-kichwa-mint text-kichwa-forest text-[11px] font-bold tracking-tight">.co.ke</span>
+          </div>
+        </button>
 
-    <section id="about">
-      <div class="card">
-        <h2>About Kichwa Connect</h2>
-        <p>Kichwa Connect helps homes and businesses stay connected. We provide practical internet solutions and careful diagnostics for phones, laptops, and other everyday devices.</p>
+        <!-- Desktop 5 Nav Links -->
+        <nav class="hidden md:flex items-center gap-1 bg-slate-100/80 p-1 rounded-full border border-slate-200/70">
+          <button onclick="navigateTo('home')" data-nav="home" class="nav-link px-4 py-1.5 rounded-full text-sm font-semibold transition-all text-kichwa-dark bg-white shadow-sm">Home</button>
+          <button onclick="navigateTo('services')" data-nav="services" class="nav-link px-4 py-1.5 rounded-full text-sm font-medium transition-all text-slate-600 hover:text-kichwa-dark">Services</button>
+          <button onclick="navigateTo('work')" data-nav="work" class="nav-link px-4 py-1.5 rounded-full text-sm font-medium transition-all text-slate-600 hover:text-kichwa-dark">Work</button>
+          <button onclick="navigateTo('about')" data-nav="about" class="nav-link px-4 py-1.5 rounded-full text-sm font-medium transition-all text-slate-600 hover:text-kichwa-dark">About</button>
+          <button onclick="navigateTo('contact')" data-nav="contact" class="nav-link px-4 py-1.5 rounded-full text-sm font-medium transition-all text-slate-600 hover:text-kichwa-dark">Contact</button>
+        </nav>
+
+        <!-- Primary CTA & Mobile Menu Button -->
+        <div class="flex items-center gap-3">
+          <button onclick="openBookingDrawer()" class="hidden sm:inline-flex items-center gap-2 bg-kichwa hover:bg-kichwa-hover text-white font-semibold text-sm px-5 py-2.5 rounded-full shadow-sm hover:shadow-md transition-all active:scale-95">
+            <span>Get Connected</span>
+            <span aria-hidden="true">→</span>
+          </button>
+
+          <!-- Mobile Hamburger -->
+          <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="md:hidden p-2.5 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 focus:outline-none" aria-label="Toggle Menu">
+            <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Menu Drawer -->
+    <div id="mobile-drawer" class="hidden md:hidden bg-white border-t border-slate-200 px-4 pt-3 pb-5 space-y-1.5 shadow-lg">
+      <button onclick="navigateTo('home')" data-nav-mobile="home" class="mobile-nav-link block w-full text-left px-4 py-3 rounded-xl text-base font-semibold bg-kichwa-mint text-kichwa-forest">Home</button>
+      <button onclick="navigateTo('services')" data-nav-mobile="services" class="mobile-nav-link block w-full text-left px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50">Services</button>
+      <button onclick="navigateTo('work')" data-nav-mobile="work" class="mobile-nav-link block w-full text-left px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50">Work</button>
+      <button onclick="navigateTo('about')" data-nav-mobile="about" class="mobile-nav-link block w-full text-left px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50">About</button>
+      <button onclick="navigateTo('contact')" data-nav-mobile="contact" class="mobile-nav-link block w-full text-left px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50">Contact</button>
+      <div class="pt-2">
+        <button onclick="toggleMobileMenu(); openBookingDrawer();" class="w-full flex items-center justify-center gap-2 bg-kichwa hover:bg-kichwa-hover text-white font-semibold py-3 rounded-xl shadow-sm">
+          Get Connected →
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN CONTENT CONTAINER (5 SPA VIEWS)                                  -->
+  <!-- ===================================================================== -->
+  <main class="min-h-[75vh]">
+
+    <!-- =================================================================== -->
+    <!-- VIEW 1: HOME                                                        -->
+    <!-- =================================================================== -->
+    <section id="view-home" class="view-section active">
+      <!-- HERO SECTION -->
+      <div class="relative overflow-hidden pt-10 pb-16 sm:pt-16 sm:pb-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+            <!-- Hero Left -->
+            <div class="lg:col-span-6 space-y-6">
+              <!-- Pulsing Live Status Badge -->
+              <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-kichwa-mint border border-emerald-200 text-kichwa-forest text-xs sm:text-sm font-semibold">
+                <span class="relative flex h-2.5 w-2.5">
+                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-kichwa opacity-75"></span>
+                  <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-kichwa"></span>
+                </span>
+                Online in Embakasi &amp; Nairobi • Fast Support
+              </div>
+
+              <!-- Oversized Bold Headline -->
+              <h1 class="text-4xl sm:text-5xl lg:text-[3.5rem] font-bold text-kichwa-dark leading-[1.06]">
+                Fast Wi-Fi. Pro Repairs. <span class="text-kichwa">Next-Level Gaming.</span>
+              </h1>
+
+              <!-- Crisp Subheadline -->
+              <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">
+                Your all-in-one tech hub in Nairobi—powering homes and businesses with <strong>Kichwa WiFi</strong>, <strong>Kichwa Care</strong> repairs, and <strong>MadCity Gaming</strong>.
+              </p>
+
+              <!-- Primary & Secondary CTAs -->
+              <div class="flex flex-wrap items-center gap-3.5 pt-2">
+                <button onclick="openBookingDrawer()" class="inline-flex items-center gap-2 bg-kichwa hover:bg-kichwa-hover text-white font-semibold px-7 py-3.5 rounded-full shadow-md hover:shadow-lg transition-all active:scale-95 text-sm sm:text-base">
+                  <span>Get Connected / Book Repair</span>
+                  <span>→</span>
+                </button>
+                <button onclick="navigateTo('services')" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full font-semibold text-kichwa-dark bg-slate-100 hover:bg-slate-200/80 transition-colors text-sm sm:text-base">
+                  <span>Explore Services</span>
+                  <span class="text-kichwa">→</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Hero Right: Playful Modern Floating Bento UI Card -->
+            <div class="lg:col-span-6 relative">
+              <div class="relative rounded-3xl bg-kichwa-surface border border-slate-200 p-6 sm:p-8 bg-dot-pattern min-h-[390px] flex flex-col justify-center gap-4 overflow-hidden">
+                <!-- Soft Emerald Glow -->
+                <div class="absolute -top-16 -right-16 w-56 h-56 bg-kichwa/15 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute -bottom-16 -left-16 w-56 h-56 bg-emerald-200/40 rounded-full blur-3xl pointer-events-none"></div>
+
+                <!-- Card 1: Kichwa WiFi Live Status -->
+                <div class="relative z-10 bg-white rounded-2xl border border-slate-200 shadow-lg p-5 flex items-center justify-between gap-4 animate-float">
+                  <div class="flex items-center gap-3.5">
+                    <div class="w-12 h-12 rounded-2xl bg-kichwa-mint text-kichwa flex items-center justify-center shrink-0">
+                      <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0"/></svg>
+                    </div>
+                    <div>
+                      <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Kichwa WiFi</p>
+                      <p class="font-display text-lg font-bold text-kichwa-dark">99.8% Uptime</p>
+                    </div>
+                  </div>
+                  <span class="px-3 py-1 rounded-full bg-kichwa-mint text-kichwa-forest text-xs font-bold">Live Fiber &amp; PPPoE</span>
+                </div>
+
+                <!-- Card 2: Kichwa Care Repairs -->
+                <div class="relative z-10 bg-kichwa-dark text-white rounded-2xl border border-slate-700 shadow-xl p-5 flex items-center justify-between gap-4 sm:ml-8">
+                  <div class="flex items-center gap-3.5">
+                    <div class="w-12 h-12 rounded-2xl bg-kichwa/20 text-kichwa flex items-center justify-center shrink-0">
+                      <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
+                    </div>
+                    <div>
+                      <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Kichwa Care</p>
+                      <p class="font-display text-lg font-bold text-white">Same-Day Fixes</p>
+                    </div>
+                  </div>
+                  <span class="px-3 py-1 rounded-full bg-white/10 text-emerald-300 text-xs font-semibold">Genuine Parts</span>
+                </div>
+
+                <!-- Card 3: Bonga Points Loyalty Rewards -->
+                <div class="relative z-10 bg-white rounded-2xl border border-slate-200 shadow-lg p-5 flex items-center justify-between gap-4 animate-float-delayed sm:mr-6">
+                  <div class="flex items-center gap-3.5">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0 font-bold text-lg">
+                      ★
+                    </div>
+                    <div>
+                      <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Hotspot Perks</p>
+                      <p class="font-display text-lg font-bold text-kichwa-dark">Bonga Points Loyalty</p>
+                    </div>
+                  </div>
+                  <span class="px-3 py-1 rounded-full bg-kichwa text-white text-xs font-bold">Earn Free Wi-Fi</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TRUST & HIGHLIGHTS MARQUEE BAR -->
+      <div class="border-y border-slate-200/80 bg-kichwa-surface py-5 overflow-hidden">
+        <div class="marquee-track items-center gap-6">
+          <!-- Set 1 -->
+          <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-slate-200 text-xs font-bold text-kichwa-dark shadow-xs"><span class="w-2 h-2 rounded-full bg-kichwa"></span> 99.8% Network Uptime</span>
+          <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-slate-200 text-xs font-bold text-kichwa-dark shadow-xs"><span class="w-2 h-2 rounded-full bg-kichwa"></span> 5+ Years Repair Expertise</span>
+          <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-slate-200 text-xs font-bold text-kichwa-dark shadow-xs"><span class="w-2 h-2 rounded-full bg-kichwa"></span> Bonga Points Hotspot Rewards</span>
+          <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-slate-200 text-xs font-bold text-kichwa-dark shadow-xs"><span class="w-2 h-2 rounded-full bg-kichwa"></span> Same-Day Screen &amp; Port Fixes</span>
+          <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-slate-200 text-xs font-bold text-kichwa-dark shadow-xs"><span class="w-2 h-2 rounded-full bg-kichwa"></span> B2B Fiber &amp; Wireless</span>
+          <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-slate-200 text-xs font-bold text-kichwa-dark shadow-xs"><span class="w-2 h-2 rounded-full bg-kichwa"></span> Catherine Ndereba Rd, Nairobi</span>
+          <!-- Set 2 (Duplicate for seamless loop) -->
+          <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-slate-200 text-xs font-bold text-kichwa-dark shadow-xs"><span class="w-2 h-2 rounded-full bg-kichwa"></span> 99.8% Network Uptime</span>
+          <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-slate-200 text-xs font-bold text-kichwa-dark shadow-xs"><span class="w-2 h-2 rounded-full bg-kichwa"></span> 5+ Years Repair Expertise</span>
+          <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-slate-200 text-xs font-bold text-kichwa-dark shadow-xs"><span class="w-2 h-2 rounded-full bg-kichwa"></span> Bonga Points Hotspot Rewards</span>
+          <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-slate-200 text-xs font-bold text-kichwa-dark shadow-xs"><span class="w-2 h-2 rounded-full bg-kichwa"></span> Same-Day Screen &amp; Port Fixes</span>
+          <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-slate-200 text-xs font-bold text-kichwa-dark shadow-xs"><span class="w-2 h-2 rounded-full bg-kichwa"></span> B2B Fiber &amp; Wireless</span>
+          <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-slate-200 text-xs font-bold text-kichwa-dark shadow-xs"><span class="w-2 h-2 rounded-full bg-kichwa"></span> Catherine Ndereba Rd, Nairobi</span>
+        </div>
+      </div>
+
+      <!-- WHAT WE DO: ASYMMETRICAL BENTO GRID -->
+      <div class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-kichwa">What We Do</span>
+            <h2 class="text-3xl sm:text-4xl font-bold text-kichwa-dark mt-2">Four tech pillars under one roof.</h2>
+          </div>
+          <button onclick="navigateTo('services')" class="text-sm font-semibold text-slate-700 hover:text-kichwa transition-colors inline-flex items-center gap-1.5">
+            Compare all packages <span>→</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+          <!-- 1) Kichwa WiFi (5 cols) -->
+          <div onclick="jumpToServiceTab('wifi')" class="bento-card cursor-pointer md:col-span-5 bg-white border border-slate-200 rounded-bento p-7 flex flex-col justify-between group">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <span class="w-12 h-12 rounded-2xl bg-kichwa-mint text-kichwa flex items-center justify-center group-hover:rotate-6 transition-transform">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0"/></svg>
+                </span>
+                <span class="px-2.5 py-1 rounded-full bg-kichwa-mint text-kichwa-forest text-[11px] font-bold">01 • Internet</span>
+              </div>
+              <h3 class="text-2xl font-bold text-kichwa-dark mb-2">Kichwa WiFi</h3>
+              <p class="text-slate-600 text-sm leading-relaxed">
+                Fast home PPPoE &amp; hotspot internet across Embakasi and Nairobi—complete with <strong>Bonga Points</strong> loyalty rewards on every voucher.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-kichwa-dark group-hover:text-kichwa transition-colors">
+              <span>View Wi-Fi plans in KSh</span>
+              <span>→</span>
+            </div>
+          </div>
+
+          <!-- 2) Kichwa Repair / Kichwa Care (7 cols) -->
+          <div onclick="jumpToServiceTab('care')" class="bento-card cursor-pointer md:col-span-7 bg-kichwa-surface border border-slate-200 rounded-bento p-7 flex flex-col justify-between group">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <span class="w-12 h-12 rounded-2xl bg-white border border-slate-200 text-kichwa-dark flex items-center justify-center group-hover:-rotate-6 transition-transform shadow-xs">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
+                </span>
+                <span class="px-2.5 py-1 rounded-full bg-white border border-slate-200 text-slate-600 text-[11px] font-bold">02 • Repairs</span>
+              </div>
+              <h3 class="text-2xl font-bold text-kichwa-dark mb-2">Kichwa Repair (Kichwa Care)</h3>
+              <p class="text-slate-600 text-sm leading-relaxed max-w-lg">
+                Expert smartphone, laptop, and electronics repair using genuine replacement parts. Protect your devices year-round with affordable <strong>Kichwa Care</strong> plans.
+              </p>
+              <div class="flex flex-wrap gap-2 mt-5">
+                <span class="px-3 py-1 rounded-full bg-white border border-slate-200 text-xs font-medium text-slate-700">Screen Replacement</span>
+                <span class="px-3 py-1 rounded-full bg-white border border-slate-200 text-xs font-medium text-slate-700">Charging Ports</span>
+                <span class="px-3 py-1 rounded-full bg-white border border-slate-200 text-xs font-medium text-slate-700">Laptop Diagnostics</span>
+              </div>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-200/70 flex items-center justify-between text-xs font-semibold text-kichwa-dark group-hover:text-kichwa transition-colors">
+              <span>Explore repair rates &amp; Kichwa Care</span>
+              <span>→</span>
+            </div>
+          </div>
+
+          <!-- 3) MadCity Gaming (Wide 7 cols) -->
+          <div onclick="jumpToServiceTab('gaming')" class="bento-card cursor-pointer md:col-span-7 bg-white border border-slate-200 rounded-bento p-7 flex flex-col sm:flex-row gap-6 items-start sm:items-center justify-between group">
+            <div class="space-y-3 max-w-md">
+              <span class="inline-block px-3 py-1 rounded-full bg-kichwa-mint text-kichwa-forest text-[11px] font-bold">03 • Gaming Hub</span>
+              <h3 class="text-2xl font-bold text-kichwa-dark">MadCity Gaming</h3>
+              <p class="text-slate-600 text-sm leading-relaxed">
+                PlayStation &amp; Xbox consoles, original controllers, pro accessories, and hassle-free gaming trade-ins—all tested and backed by Kichwa Connect.
+              </p>
+              <div class="pt-1 text-xs font-semibold text-kichwa-dark group-hover:text-kichwa transition-colors inline-flex items-center gap-1.5">
+                Browse consoles &amp; trade-in deals <span>→</span>
+              </div>
+            </div>
+            <!-- Stylized Controller Mini Card -->
+            <div class="w-full sm:w-44 bg-kichwa-dark text-white rounded-2xl p-4 space-y-2 shrink-0 text-center">
+              <div class="text-3xl">🎮</div>
+              <p class="font-display font-bold text-sm">Trade-In Ready</p>
+              <p class="text-[11px] text-slate-400">Upgrade PS4 → PS5 or swap gear fast</p>
+            </div>
+          </div>
+
+          <!-- 4) B2B & Managed ICT (Vibrant Green Accent Card, 5 cols) -->
+          <div onclick="jumpToServiceTab('b2b')" class="bento-card cursor-pointer md:col-span-5 bg-kichwa text-white rounded-bento p-7 flex flex-col justify-between relative overflow-hidden group">
+            <div class="absolute -right-10 -top-10 w-36 h-36 bg-kichwa-forest/30 rounded-full blur-2xl"></div>
+            <div class="relative z-10">
+              <div class="flex items-center justify-between mb-5">
+                <span class="px-3 py-1 rounded-full bg-white/20 text-white text-[11px] font-bold">04 • Enterprise</span>
+                <span class="text-xl">📡</span>
+              </div>
+              <h3 class="text-2xl font-bold text-white mb-2">B2B &amp; Managed ICT</h3>
+              <p class="text-emerald-50 text-sm leading-relaxed">
+                MikroTik routing, structured fiber/LAN cabling, point-to-point wireless links, and institutional Wi-Fi for hospitals, schools, and offices.
+              </p>
+            </div>
+            <div class="relative z-10 mt-6 pt-4 border-t border-white/20 flex items-center justify-between text-xs font-bold text-white">
+              <span>View B2B ICT solutions</span>
+              <span>→</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- HOW IT WORKS: 3-STEP HORIZONTAL STRIP -->
+      <div class="bg-kichwa-surface border-y border-slate-200/80 py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-2xl mx-auto mb-12">
+            <span class="text-xs font-bold uppercase tracking-widest text-kichwa">How It Works</span>
+            <h2 class="text-3xl sm:text-4xl font-bold text-kichwa-dark mt-2">Fast, transparent, zero runaround.</h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-white border border-slate-200 rounded-bento p-7">
+              <div class="w-11 h-11 rounded-full bg-kichwa-mint text-kichwa-forest font-display font-bold flex items-center justify-center text-base mb-5">01</div>
+              <h3 class="text-xl font-bold text-kichwa-dark mb-2">Pick Your Service</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">Choose a Kichwa WiFi plan, book a Kichwa Care repair, request a MadCity trade-in, or schedule a B2B site survey.</p>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-bento p-7">
+              <div class="w-11 h-11 rounded-full bg-kichwa text-white font-display font-bold flex items-center justify-center text-base mb-5 shadow-sm">02</div>
+              <h3 class="text-xl font-bold text-kichwa-dark mb-2">Fast Setup or Repair</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">Our Nairobi technicians install your Wi-Fi within 24 hours or fix your phone/laptop the same day on Catherine Ndereba Rd.</p>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-bento p-7">
+              <div class="w-11 h-11 rounded-full bg-kichwa-dark text-white font-display font-bold flex items-center justify-center text-base mb-5">03</div>
+              <h3 class="text-xl font-bold text-kichwa-dark mb-2">Stay Connected</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">Enjoy reliable uptime, earn Bonga Points on hotspot access, and reach our responsive local WhatsApp support anytime.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SOCIAL PROOF: ASYMMETRICAL TESTIMONIAL CARDS -->
+      <div class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-12">
+          <span class="text-xs font-bold uppercase tracking-widest text-kichwa">Nairobi Reviews</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-kichwa-dark mt-2">Trusted by homes, gamers, and institutions.</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+          <!-- Testimonial 1: Home Wi-Fi Subscriber (5 cols) -->
+          <div class="md:col-span-5 bg-white border border-slate-200 rounded-bento p-7 shadow-xs">
+            <div class="flex items-center gap-1 text-amber-400 text-sm mb-3">★★★★★</div>
+            <p class="text-slate-700 text-sm leading-relaxed mb-5">
+              “Switched to Kichwa WiFi in Embakasi six months ago for remote work. Zero buffering during Zoom calls, and whenever I have a question they reply on WhatsApp in minutes.”
+            </p>
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-kichwa-mint text-kichwa-forest font-bold flex items-center justify-center text-xs">BM</div>
+              <div>
+                <p class="font-bold text-sm text-kichwa-dark">Brian Mwangi</p>
+                <p class="text-xs text-slate-500">Home Wi-Fi Subscriber, Embakasi</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Testimonial 2: B2B Institutional Client (7 cols, featured) -->
+          <div class="md:col-span-7 bg-kichwa-surface border border-slate-200 rounded-bento p-8">
+            <div class="flex items-center gap-1 text-amber-400 text-base mb-4">★★★★★</div>
+            <p class="font-display text-xl font-semibold text-kichwa-dark leading-snug mb-6">
+              “Kichwa Connect deployed our entire clinic’s MikroTik network and wireless bridge cleanly over a weekend. Patient records and staff Wi-Fi have been rock-solid ever since.”
+            </p>
+            <div class="flex items-center gap-3.5">
+              <div class="w-11 h-11 rounded-full bg-kichwa-dark text-white font-bold flex items-center justify-center text-xs">DO</div>
+              <div>
+                <p class="font-bold text-sm text-kichwa-dark">Dr. Diana Ochieng</p>
+                <p class="text-xs text-slate-500">Operations Lead, Eastlands Medical Centre</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Testimonial 3: Repair & Gaming Customer (Full width compact banner) -->
+          <div class="md:col-span-12 bg-white border border-slate-200 rounded-bento p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded-full bg-kichwa text-white font-bold flex items-center justify-center text-xs shrink-0">KW</div>
+              <div>
+                <p class="text-sm text-slate-700 leading-relaxed">
+                  “Dropped off my cracked phone screen and traded in my old PS4 controller at MadCity Gaming on the same visit. Fast, honest pricing, and genuine parts!”
+                </p>
+                <p class="text-xs font-bold text-kichwa-dark mt-1.5">Kevin Wanjala <span class="font-normal text-slate-500">— Kichwa Care &amp; MadCity Gaming Customer</span></p>
+              </div>
+            </div>
+            <span class="px-3.5 py-1.5 rounded-full bg-kichwa-mint text-kichwa-forest text-xs font-bold shrink-0 w-fit">Verified Walk-In</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- HIGH-CONTRAST FINAL CTA BANNER -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+        <div class="bg-kichwa-dark rounded-3xl p-8 sm:p-14 text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-8 relative overflow-hidden">
+          <div class="absolute -right-20 -bottom-20 w-72 h-72 bg-kichwa/25 rounded-full blur-3xl pointer-events-none"></div>
+          <div class="relative z-10 max-w-xl">
+            <h2 class="text-3xl sm:text-4xl font-bold text-white leading-tight">Ready to upgrade your Wi-Fi or fix your device?</h2>
+            <p class="text-slate-400 mt-3 text-base">Visit us on Catherine Ndereba Road, Embakasi, or request instant installation &amp; repair online.</p>
+          </div>
+          <div class="relative z-10 shrink-0">
+            <button onclick="openBookingDrawer()" class="inline-flex items-center gap-2 bg-kichwa hover:bg-kichwa-hover text-white font-semibold px-8 py-4 rounded-full shadow-lg transition-all active:scale-95 text-base">
+              <span>Get Connected Now</span>
+              <span>→</span>
+            </button>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section id="services">
-      <h2>Our Services</h2>
-      <div class="services-grid">
-        <article class="service-item">
-          <h3>Internet & Wi-Fi Setup</h3>
-          <p>Router setup, network configuration, signal checks, and reliable connectivity solutions.</p>
-        </article>
-        <article class="service-item">
-          <h3>Phone Repairs</h3>
-          <p>Screen, battery, charging port, software, and general troubleshooting services.</p>
-        </article>
-        <article class="service-item">
-          <h3>Computer Repairs</h3>
-          <p>Hardware diagnostics, upgrades, virus removal, system cleanup, and data support.</p>
-        </article>
-        <article class="service-item">
-          <h3>Device Accessories</h3>
-          <p>Helpful accessories, cables, adapters, and device essentials for work and home.</p>
-        </article>
+    <!-- =================================================================== -->
+    <!-- VIEW 2: SERVICES                                                    -->
+    <!-- =================================================================== -->
+    <section id="view-services" class="view-section">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+        <!-- Header -->
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span class="text-xs font-bold uppercase tracking-widest text-kichwa">Services &amp; Pricing (KES)</span>
+          <h1 class="text-4xl sm:text-5xl font-bold text-kichwa-dark mt-2">Clear Kenyan Shilling rates.</h1>
+          <p class="text-slate-600 mt-3">Select a service pillar below to explore packages, repair rates, and B2B ICT solutions.</p>
+        </div>
+
+        <!-- Interactive Category Tabs -->
+        <div class="flex flex-wrap justify-center gap-2 mb-12" id="service-tabs">
+          <button onclick="switchServiceTab('wifi')" data-tab="wifi" class="service-tab px-5 py-2.5 rounded-full text-sm font-semibold bg-kichwa text-white shadow-sm transition-all">Kichwa WiFi</button>
+          <button onclick="switchServiceTab('care')" data-tab="care" class="service-tab px-5 py-2.5 rounded-full text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">Kichwa Care Repairs</button>
+          <button onclick="switchServiceTab('gaming')" data-tab="gaming" class="service-tab px-5 py-2.5 rounded-full text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">MadCity Gaming</button>
+          <button onclick="switchServiceTab('b2b')" data-tab="b2b" class="service-tab px-5 py-2.5 rounded-full text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">Business ICT</button>
+        </div>
+
+        <!-- Dynamic Pricing Cards Grid -->
+        <div id="service-cards-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-20">
+          <!-- Populated via JS -->
+        </div>
+
+        <!-- Interactive FAQ Accordion (5 Practical Questions) -->
+        <div class="max-w-3xl mx-auto">
+          <h2 class="text-2xl sm:text-3xl font-bold text-kichwa-dark text-center mb-8">Frequently Asked Questions</h2>
+          <div class="space-y-3">
+            <!-- FAQ 1 -->
+            <div class="accordion-item open bg-white border border-slate-200 rounded-2xl overflow-hidden">
+              <button onclick="toggleAccordion(this)" class="w-full flex items-center justify-between p-5 text-left font-semibold text-kichwa-dark hover:bg-slate-50 transition-colors">
+                <span>How fast is Kichwa WiFi installation in Embakasi &amp; Nairobi?</span>
+                <span class="accordion-icon text-xl text-kichwa font-bold transition-transform duration-300">+</span>
+              </button>
+              <div class="accordion-content px-5">
+                <p class="pb-5 text-sm text-slate-600 leading-relaxed">Once we confirm coverage at your apartment or office, our technicians complete PPPoE/fiber installation within 24 hours—often the very same day.</p>
+              </div>
+            </div>
+            <!-- FAQ 2 -->
+            <div class="accordion-item bg-white border border-slate-200 rounded-2xl overflow-hidden">
+              <button onclick="toggleAccordion(this)" class="w-full flex items-center justify-between p-5 text-left font-semibold text-kichwa-dark hover:bg-slate-50 transition-colors">
+                <span>How do Bonga Points work on Kichwa WiFi Hotspots?</span>
+                <span class="accordion-icon text-xl text-kichwa font-bold transition-transform duration-300">+</span>
+              </button>
+              <div class="accordion-content px-5">
+                <p class="pb-5 text-sm text-slate-600 leading-relaxed">Every time you buy a Kichwa Hotspot voucher via M-Pesa, you automatically accumulate loyalty Bonga Points that you can redeem for free high-speed browsing hours.</p>
+              </div>
+            </div>
+            <!-- FAQ 3 -->
+            <div class="accordion-item bg-white border border-slate-200 rounded-2xl overflow-hidden">
+              <button onclick="toggleAccordion(this)" class="w-full flex items-center justify-between p-5 text-left font-semibold text-kichwa-dark hover:bg-slate-50 transition-colors">
+                <span>Do Kichwa Care device repairs come with a warranty?</span>
+                <span class="accordion-icon text-xl text-kichwa font-bold transition-transform duration-300">+</span>
+              </button>
+              <div class="accordion-content px-5">
+                <p class="pb-5 text-sm text-slate-600 leading-relaxed">Yes! All screen replacements, charging ports, and component repairs use quality-tested parts and include a 30-to-90-day workmanship warranty depending on the repair.</p>
+              </div>
+            </div>
+            <!-- FAQ 4 -->
+            <div class="accordion-item bg-white border border-slate-200 rounded-2xl overflow-hidden">
+              <button onclick="toggleAccordion(this)" class="w-full flex items-center justify-between p-5 text-left font-semibold text-kichwa-dark hover:bg-slate-50 transition-colors">
+                <span>How do MadCity Gaming console &amp; controller trade-ins work?</span>
+                <span class="accordion-icon text-xl text-kichwa font-bold transition-transform duration-300">+</span>
+              </button>
+              <div class="accordion-content px-5">
+                <p class="pb-5 text-sm text-slate-600 leading-relaxed">Bring your working PS4, PS5, Xbox, or controller to our shop on Catherine Ndereba Road. We run a quick 10-minute diagnostic and apply its value directly toward your upgrade.</p>
+              </div>
+            </div>
+            <!-- FAQ 5 -->
+            <div class="accordion-item bg-white border border-slate-200 rounded-2xl overflow-hidden">
+              <button onclick="toggleAccordion(this)" class="w-full flex items-center justify-between p-5 text-left font-semibold text-kichwa-dark hover:bg-slate-50 transition-colors">
+                <span>Do you provide ongoing B2B ICT support for schools and clinics?</span>
+                <span class="accordion-icon text-xl text-kichwa font-bold transition-transform duration-300">+</span>
+              </button>
+              <div class="accordion-content px-5">
+                <p class="pb-5 text-sm text-slate-600 leading-relaxed">Absolutely. We offer managed SLA contracts covering MikroTik router management, hotspot billing systems, LAN troubleshooting, and priority on-site engineering.</p>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section id="contact">
-      <div class="card">
-        <h2>Contact Us</h2>
-        <p>Tell us what you need and we will help you find the right solution.</p>
-        <form action="mailto:hello@kichwaconnect.com" method="post" enctype="text/plain">
-          <div>
-            <label for="name">Name</label>
-            <input id="name" name="name" type="text" autocomplete="name" required>
+    <!-- =================================================================== -->
+    <!-- VIEW 3: WORK / CASE STUDIES                                         -->
+    <!-- =================================================================== -->
+    <section id="view-work" class="view-section">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end mb-12">
+          <div class="lg:col-span-7">
+            <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-kichwa">
+              <span class="w-2 h-2 rounded-full bg-kichwa"></span>
+              Our Work
+            </span>
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight text-kichwa-dark mt-3">Real-world tech.<br class="hidden sm:block" /> Reliable results.</h1>
+            <p class="text-base sm:text-lg text-slate-600 leading-relaxed mt-5 max-w-2xl">From stronger Wi-Fi to repairs that get devices back in action, explore how we help Nairobi homes and businesses stay connected.</p>
           </div>
-          <div>
-            <label for="email">Email</label>
-            <input id="email" name="email" type="email" autocomplete="email" required>
+
+          <div class="lg:col-span-5 grid grid-cols-3 gap-3">
+            <div class="rounded-2xl bg-kichwa-dark p-4 sm:p-5 text-white">
+              <p class="font-display text-2xl sm:text-3xl font-bold text-kichwa">4.2 km</p>
+              <p class="text-[11px] sm:text-xs text-slate-300 mt-2 leading-relaxed">long-range wireless link</p>
+            </div>
+            <div class="rounded-2xl bg-kichwa-mint p-4 sm:p-5 text-kichwa-dark">
+              <p class="font-display text-2xl sm:text-3xl font-bold">180+</p>
+              <p class="text-[11px] sm:text-xs text-kichwa-forest mt-2 leading-relaxed">tenants connected</p>
+            </div>
+            <div class="rounded-2xl bg-slate-100 p-4 sm:p-5 text-kichwa-dark">
+              <p class="font-display text-2xl sm:text-3xl font-bold">90 min</p>
+              <p class="text-[11px] sm:text-xs text-slate-600 mt-2 leading-relaxed">repair turnaround</p>
+            </div>
           </div>
-          <div>
-            <label for="message">Message</label>
-            <textarea id="message" name="message" required></textarea>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-y border-slate-200 py-5 mb-6">
+          <p class="text-sm font-semibold text-kichwa-dark">Explore projects by service</p>
+          <div class="flex flex-wrap gap-2" role="group" aria-label="Filter projects by service">
+            <button type="button" onclick="filterWork('all')" data-filter="all" aria-pressed="true" class="filter-chip px-4 py-2 rounded-full text-xs font-semibold bg-kichwa-dark text-white transition-all">All</button>
+            <button type="button" onclick="filterWork('wifi')" data-filter="wifi" aria-pressed="false" class="filter-chip px-4 py-2 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">Wi-Fi &amp; Fiber</button>
+            <button type="button" onclick="filterWork('repairs')" data-filter="repairs" aria-pressed="false" class="filter-chip px-4 py-2 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">Device Repairs</button>
+            <button type="button" onclick="filterWork('gaming')" data-filter="gaming" aria-pressed="false" class="filter-chip px-4 py-2 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">Gaming</button>
+            <button type="button" onclick="filterWork('b2b')" data-filter="b2b" aria-pressed="false" class="filter-chip px-4 py-2 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">B2B ICT</button>
           </div>
-          <button class="btn" type="submit">Send Message</button>
-        </form>
+        </div>
+
+        <p id="work-result-count" class="text-xs font-medium text-slate-500 mb-4" aria-live="polite"></p>
+        <div id="work-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Populated via JS -->
+        </div>
+
+        <div class="mt-12 rounded-3xl bg-kichwa-surface border border-slate-200 p-6 sm:p-9 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-widest text-kichwa">Your project, next</p>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-kichwa-dark mt-2">Let’s make your next connection.</h2>
+            <p class="text-sm text-slate-600 mt-2">Tell us what you need and our Nairobi team will help you find the right solution.</p>
+          </div>
+          <button type="button" onclick="openBookingDrawer()" class="shrink-0 inline-flex items-center justify-center gap-2 bg-kichwa hover:bg-kichwa-hover text-white font-semibold text-sm px-6 py-3 rounded-full shadow-sm hover:shadow-md transition-all active:scale-95">
+            Start a project <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 4: ABOUT                                                       -->
+    <!-- =================================================================== -->
+    <section id="view-about" class="view-section">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+        <!-- Story & Stats -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center mb-16">
+          <div class="lg:col-span-7 space-y-5">
+            <span class="text-xs font-bold uppercase tracking-widest text-kichwa">About Kichwa Connect Limited</span>
+            <h1 class="text-4xl sm:text-5xl font-bold text-kichwa-dark leading-tight">Built in Embakasi. Engineered for Nairobi.</h1>
+            <p class="text-slate-600 text-base sm:text-lg leading-relaxed">
+              Located on <strong>Catherine Ndereba Road, Embakasi, Nairobi</strong>, Kichwa Connect Limited was founded to bridge the gap between everyday connectivity, reliable electronics repair, and modern gaming culture.
+            </p>
+            <p class="text-slate-600 text-base leading-relaxed">
+              We combine hands-on network engineering and micro-soldering craftsmanship with friendly, transparent customer care—so whether you’re streaming at home, running a clinic, or upgrading your console, you have a local tech partner you can count on.
+            </p>
+          </div>
+
+          <!-- Key Stats Strip Card -->
+          <div class="lg:col-span-5">
+            <div class="bg-kichwa-dark text-white rounded-3xl p-8 relative overflow-hidden">
+              <div class="absolute -top-12 -right-12 w-44 h-44 bg-kichwa/25 rounded-full blur-2xl"></div>
+              <div class="grid grid-cols-2 gap-6 relative z-10">
+                <div>
+                  <p class="font-display text-4xl font-bold text-kichwa">99.8%</p>
+                  <p class="text-xs text-slate-400 mt-1">Network Uptime</p>
+                </div>
+                <div>
+                  <p class="font-display text-4xl font-bold text-white">5+ Yrs</p>
+                  <p class="text-xs text-slate-400 mt-1">Repair Expertise</p>
+                </div>
+                <div>
+                  <p class="font-display text-4xl font-bold text-white">24 hrs</p>
+                  <p class="text-xs text-slate-400 mt-1">Avg. Wi-Fi Install</p>
+                </div>
+                <div>
+                  <p class="font-display text-4xl font-bold text-kichwa">100%</p>
+                  <p class="text-xs text-slate-400 mt-1">Local Nairobi Team</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Core Values Bento Cards -->
+        <h2 class="text-2xl sm:text-3xl font-bold text-kichwa-dark mb-6">Our Core Values</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="bento-card bg-white border border-slate-200 rounded-bento p-6">
+            <span class="w-10 h-10 rounded-xl bg-kichwa-mint text-kichwa flex items-center justify-center text-lg mb-4">⚡</span>
+            <h3 class="text-lg font-bold text-kichwa-dark mb-1.5">Speed</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">Same-day device repairs and rapid 24-hour Wi-Fi installations so you’re never left offline.</p>
+          </div>
+          <div class="bento-card bg-kichwa-surface border border-slate-200 rounded-bento p-6">
+            <span class="w-10 h-10 rounded-xl bg-white border border-slate-200 text-kichwa-dark flex items-center justify-center text-lg mb-4">🔍</span>
+            <h3 class="text-lg font-bold text-kichwa-dark mb-1.5">Transparency</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">Upfront Kenyan Shilling pricing, honest diagnostics, and genuine parts—no hidden fees.</p>
+          </div>
+          <div class="bento-card bg-white border border-slate-200 rounded-bento p-6">
+            <span class="w-10 h-10 rounded-xl bg-kichwa-mint text-kichwa flex items-center justify-center text-lg mb-4">🛡️</span>
+            <h3 class="text-lg font-bold text-kichwa-dark mb-1.5">Reliability</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">Enterprise-grade MikroTik routing and quality-checked repairs built to last.</p>
+          </div>
+          <div class="bento-card bg-kichwa text-white rounded-bento p-6">
+            <span class="w-10 h-10 rounded-xl bg-white/20 text-white flex items-center justify-center text-lg mb-4">🤝</span>
+            <h3 class="text-lg font-bold text-white mb-1.5">Local Community</h3>
+            <p class="text-xs text-emerald-50 leading-relaxed">Proudly serving Embakasi and greater Nairobi with accessible tech and Bonga Points rewards.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 5: CONTACT                                                     -->
+    <!-- =================================================================== -->
+    <section id="view-contact" class="view-section">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+          <!-- Direct Contact Info Cards -->
+          <div class="lg:col-span-5 space-y-5">
+            <span class="text-xs font-bold uppercase tracking-widest text-kichwa">Contact Us</span>
+            <h1 class="text-4xl font-bold text-kichwa-dark">Let’s get you connected.</h1>
+            <p class="text-slate-600 text-sm leading-relaxed">
+              Reach out for home Wi-Fi coverage checks, device repair quotes, gaming trade-ins, or B2B ICT consultations.
+            </p>
+
+            <div class="space-y-3 pt-2">
+              <a href="tel:0701581233" class="flex items-center gap-4 p-4 rounded-2xl bg-kichwa-surface border border-slate-200 hover:border-kichwa transition-colors">
+                <span class="w-11 h-11 rounded-xl bg-kichwa text-white flex items-center justify-center text-lg shrink-0">📞</span>
+                <div>
+                  <p class="text-xs font-semibold text-slate-500">Phone &amp; WhatsApp</p>
+                  <p class="font-display font-bold text-kichwa-dark">0701 581 233</p>
+                </div>
+              </a>
+
+              <div class="flex items-center gap-4 p-4 rounded-2xl bg-kichwa-surface border border-slate-200">
+                <span class="w-11 h-11 rounded-xl bg-kichwa-mint text-kichwa-forest flex items-center justify-center text-lg shrink-0">✉️</span>
+                <div>
+                  <p class="text-xs font-semibold text-slate-500">Email</p>
+                  <p class="font-semibold text-sm text-kichwa-dark">hello@kichwaconnect.co.ke</p>
+                  <p class="text-xs text-slate-500">info@kichwaconnect.co.ke</p>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-4 p-4 rounded-2xl bg-kichwa-surface border border-slate-200">
+                <span class="w-11 h-11 rounded-xl bg-kichwa-dark text-white flex items-center justify-center text-lg shrink-0">📍</span>
+                <div>
+                  <p class="text-xs font-semibold text-slate-500">Location &amp; Website</p>
+                  <p class="font-semibold text-sm text-kichwa-dark">Catherine Ndereba Road, Embakasi, Nairobi, Kenya</p>
+                  <p class="text-xs text-kichwa font-semibold mt-0.5">www.kichwaconnect.co.ke</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Clean Interactive Intake Form -->
+          <div class="lg:col-span-7 bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-sm">
+            <form id="contact-form" onsubmit="handleFormSubmit(event, 'contact-form', 'contact-success')" class="space-y-5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1.5">Full Name *</label>
+                  <input type="text" required placeholder="e.g. Samuel Kamau" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-kichwa/30 focus:border-kichwa" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1.5">Phone / WhatsApp *</label>
+                  <input type="tel" required placeholder="e.g. 0712 345 678" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-kichwa/30 focus:border-kichwa" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1.5">Service Needed *</label>
+                <select required class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-kichwa/30 focus:border-kichwa">
+                  <option value="Kichwa WiFi">Kichwa WiFi (Home / Hotspot)</option>
+                  <option value="Kichwa Care Repairs">Kichwa Care (Phone / Laptop Repair)</option>
+                  <option value="MadCity Gaming">MadCity Gaming (Consoles / Trade-In)</option>
+                  <option value="Business ICT">B2B &amp; Managed ICT Solutions</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1.5">Message *</label>
+                <textarea rows="4" required placeholder="Share your estate/location in Nairobi, device model, or project details..." class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-kichwa/30 focus:border-kichwa"></textarea>
+              </div>
+
+              <button type="submit" class="w-full py-3.5 rounded-full bg-kichwa hover:bg-kichwa-hover text-white font-semibold text-sm shadow-md transition-all active:scale-95">
+                Send Message →
+              </button>
+            </form>
+
+            <!-- Instant Submission Confirmation -->
+            <div id="contact-success" class="hidden text-center py-12 space-y-4">
+              <div class="w-16 h-16 rounded-full bg-kichwa-mint text-kichwa flex items-center justify-center text-3xl mx-auto">✅</div>
+              <h3 class="font-display text-2xl font-bold text-kichwa-dark">Message Received!</h3>
+              <p class="text-sm text-slate-600 max-w-sm mx-auto">Asante! Our Embakasi support team has received your request and will contact you shortly via phone or WhatsApp.</p>
+              <button onclick="resetForm('contact-form', 'contact-success')" class="text-xs font-semibold text-kichwa hover:underline">Send another inquiry</button>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer>
-    <p>&copy; <span id="year">2026</span> Kichwa Connect. All rights reserved.</p>
+  <!-- ===================================================================== -->
+  <!-- CLEAN MINIMAL FOOTER                                                  -->
+  <!-- ===================================================================== -->
+  <footer class="border-t border-slate-200 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 pb-10 border-b border-slate-100">
+        <div class="md:col-span-2 space-y-3">
+          <div class="flex items-center gap-2">
+            <div class="w-8 h-8 rounded-lg bg-kichwa flex items-center justify-center text-white font-bold text-sm">⚡</div>
+            <span class="font-display font-bold text-lg text-kichwa-dark">Kichwa Connect Limited</span>
+          </div>
+          <p class="text-sm text-slate-500 max-w-sm">Fast Wi-Fi, Pro Repairs, MadCity Gaming &amp; B2B ICT solutions on Catherine Ndereba Road, Embakasi, Nairobi.</p>
+        </div>
+        <div>
+          <h4 class="font-display font-bold text-sm text-kichwa-dark mb-3">Quick Links</h4>
+          <ul class="space-y-2 text-sm text-slate-500">
+            <li><button onclick="navigateTo('home')" class="hover:text-kichwa transition-colors">Home</button></li>
+            <li><button onclick="navigateTo('services')" class="hover:text-kichwa transition-colors">Services &amp; Pricing</button></li>
+            <li><button onclick="navigateTo('work')" class="hover:text-kichwa transition-colors">Case Studies</button></li>
+            <li><button onclick="navigateTo('about')" class="hover:text-kichwa transition-colors">About Us</button></li>
+            <li><button onclick="navigateTo('contact')" class="hover:text-kichwa transition-colors">Contact</button></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-display font-bold text-sm text-kichwa-dark mb-3">Official Contact</h4>
+          <ul class="space-y-2 text-sm text-slate-500">
+            <li><a href="tel:0701581233" class="hover:text-kichwa font-semibold text-kichwa-dark">0701 581 233</a></li>
+            <li>hello@kichwaconnect.co.ke</li>
+            <li>www.kichwaconnect.co.ke</li>
+            <li class="text-xs text-slate-400">Catherine Ndereba Rd, Embakasi, Nairobi</li>
+          </ul>
+        </div>
+      </div>
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+        <p>© 2026 Kichwa Connect Limited. All rights reserved.</p>
+        <p>Kichwa WiFi • Kichwa Care • MadCity Gaming • B2B ICT</p>
+      </div>
+    </div>
   </footer>
 
-  <a
-    class="whatsapp-float"
-    href="https://wa.me/?text=Hello%20Kichwa%20Connect%2C%20I%20need%20help%20with"
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label="Chat with Kichwa Connect on WhatsApp"
-  >
-    <svg viewBox="0 0 32 32" aria-hidden="true">
-      <path d="M16.04 3C8.86 3 3 8.73 3 15.77c0 2.25.61 4.44 1.77 6.35L3 29l7.05-1.84a13.2 13.2 0 0 0 5.99 1.47h.01C23.23 28.63 29 22.9 29 15.86 29 8.73 23.23 3 16.04 3Zm7.7 18.73c-.32.9-1.87 1.72-2.59 1.83-.66.1-1.52.15-2.45-.15-.56-.18-1.29-.42-2.22-.82-3.91-1.68-6.46-5.61-6.66-5.87-.2-.26-1.59-2.11-1.59-4.02 0-1.91 1-2.85 1.36-3.24.36-.39.78-.49 1.04-.49h.75c.24.01.57-.09.89.68.32.78 1.1 2.68 1.19 2.87.1.2.16.42.03.68-.13.26-.2.42-.39.65-.19.23-.41.51-.59.68-.19.19-.39.39-.17.77.22.39.98 1.61 2.1 2.61 1.44 1.28 2.65 1.68 3.03 1.87.39.19.61.16.84-.1.23-.26.97-1.13 1.23-1.52.26-.39.52-.32.87-.19.36.13 2.26 1.07 2.65 1.26.39.19.65.29.75.45.09.16.09.94-.23 1.84Z"/>
-    </svg>
-  </a>
+  <!-- ===================================================================== -->
+  <!-- SLIDE-OVER BOOKING & QUOTE DRAWER                                     -->
+  <!-- ===================================================================== -->
+  <div id="booking-drawer" class="fixed inset-0 z-50 hidden">
+    <div onclick="closeBookingDrawer()" class="absolute inset-0 bg-slate-900/50 backdrop-blur-xs"></div>
+    <div class="absolute right-0 top-0 h-full w-full max-w-md bg-white shadow-2xl p-6 sm:p-8 overflow-y-auto">
+      <div class="flex items-center justify-between pb-5 border-b border-slate-100">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-kichwa">Fast Nairobi Support</span>
+          <h3 class="font-display text-2xl font-bold text-kichwa-dark">Get Connected / Quote</h3>
+        </div>
+        <button onclick="closeBookingDrawer()" class="p-2 rounded-full hover:bg-slate-100 text-slate-500" aria-label="Close drawer">✕</button>
+      </div>
 
+      <form id="drawer-form" onsubmit="handleFormSubmit(event, 'drawer-form', 'drawer-success')" class="mt-6 space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Service Pillar *</label>
+          <select id="drawer-service-select" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm font-medium text-kichwa-dark focus:outline-none focus:border-kichwa">
+            <option value="Kichwa WiFi — Home / Hotspot">Kichwa WiFi — Home / Hotspot</option>
+            <option value="Kichwa Care — Device Repair">Kichwa Care — Device Repair</option>
+            <option value="MadCity Gaming — Consoles & Trade-In">MadCity Gaming — Consoles &amp; Trade-In</option>
+            <option value="Business ICT — B2B Networking">Business ICT — B2B Networking</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Selected Package / Item</label>
+          <input id="drawer-package-input" type="text" value="General Inquiry" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-kichwa" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Your Name *</label>
+          <input type="text" required placeholder="e.g. Faith Njeri" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-kichwa" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Phone / WhatsApp *</label>
+          <input type="tel" required placeholder="0701 581 233" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-kichwa" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Notes / Location</label>
+          <textarea rows="3" placeholder="Apartment/road in Embakasi, phone model, or console details..." class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-kichwa"></textarea>
+        </div>
+        <button type="submit" class="w-full py-3.5 rounded-full bg-kichwa hover:bg-kichwa-hover text-white font-semibold text-sm shadow-md transition-all">
+          Submit Request →
+        </button>
+      </form>
+
+      <div id="drawer-success" class="hidden text-center py-12 space-y-4">
+        <div class="w-16 h-16 rounded-full bg-kichwa-mint text-kichwa flex items-center justify-center text-3xl mx-auto">🎉</div>
+        <h4 class="font-display text-2xl font-bold text-kichwa-dark">Request Confirmed!</h4>
+        <p class="text-sm text-slate-600">Our team on Catherine Ndereba Rd will call or WhatsApp you shortly. Need urgent help? Call <strong>0701 581 233</strong>.</p>
+        <button onclick="closeBookingDrawer(); resetForm('drawer-form', 'drawer-success');" class="px-6 py-2.5 rounded-full bg-kichwa-dark text-white text-xs font-semibold">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- FLOATING WHATSAPP / QUICK-CHAT WIDGET                                 -->
+  <!-- ===================================================================== -->
+  <div class="fixed bottom-5 right-5 z-40">
+    <!-- Quick Chat Popover -->
+    <div id="quick-chat-box" class="hidden mb-3 w-80 bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="bg-kichwa text-white px-4 py-3.5 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-white animate-pulse"></span>
+          <div>
+            <p class="font-display font-bold text-sm leading-none">Kichwa Quick-Chat</p>
+            <p class="text-[11px] text-emerald-100 mt-0.5">Replies fast • 0701 581 233</p>
+          </div>
+        </div>
+        <button onclick="toggleQuickChat()" class="text-white/80 hover:text-white text-sm">✕</button>
+      </div>
+
+      <div class="p-4 space-y-3 bg-kichwa-surface">
+        <!-- Dynamic Reply Bubble -->
+        <div id="chat-reply-bubble" class="bg-white border border-slate-200 rounded-2xl rounded-tl-none p-3 text-xs text-slate-700 leading-relaxed shadow-xs">
+          👋 Karibu to Kichwa Connect! Tap a quick option below for instant info:
+        </div>
+
+        <!-- Quick Action Chips -->
+        <div class="flex flex-wrap gap-1.5">
+          <button onclick="showChatReply('wifi')" class="px-3 py-1.5 rounded-full bg-kichwa-mint hover:bg-emerald-200 text-kichwa-forest text-[11px] font-bold transition-colors">Check Wi-Fi Coverage</button>
+          <button onclick="showChatReply('repair')" class="px-3 py-1.5 rounded-full bg-white border border-slate-200 hover:border-kichwa text-kichwa-dark text-[11px] font-semibold transition-colors">Get Repair Quote</button>
+          <button onclick="showChatReply('gaming')" class="px-3 py-1.5 rounded-full bg-white border border-slate-200 hover:border-kichwa text-kichwa-dark text-[11px] font-semibold transition-colors">Gaming Trade-In</button>
+        </div>
+
+        <!-- Direct WhatsApp / Call Link -->
+        <div class="pt-2 border-t border-slate-200 flex gap-2">
+          <a href="https://wa.me/254701581233" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-2.5 rounded-xl bg-kichwa hover:bg-kichwa-hover text-white text-xs font-bold transition-colors">
+            WhatsApp 0701 581 233
+          </a>
+          <a href="tel:0701581233" class="px-3.5 py-2.5 rounded-xl bg-kichwa-dark text-white text-xs font-bold hover:bg-slate-800 transition-colors">
+            Call
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Floating Green Action Button -->
+    <button onclick="toggleQuickChat()" class="ml-auto w-14 h-14 rounded-full bg-kichwa hover:bg-kichwa-hover text-white shadow-xl flex items-center justify-center transition-all hover:scale-105 active:scale-95" aria-label="Open Quick Chat">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT APPLICATION LOGIC                                          -->
+  <!-- ===================================================================== -->
   <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
+    // 1. Services Pricing Data (in Kenyan Shillings - KSh)
+    const servicesData = {
+      wifi: {
+        pillar: 'Kichwa WiFi — Home / Hotspot',
+        cards: [
+          {
+            name: 'Home Starter 10 Mbps',
+            price: 'KSh 2,000',
+            suffix: '/ month',
+            badge: 'Home PPPoE',
+            featured: false,
+            features: ['Unlimited Home Wi-Fi', 'Ideal for streaming & study', 'Free router setup support', '24-hour installation in Embakasi']
+          },
+          {
+            name: 'Home Turbo 20 Mbps',
+            price: 'KSh 3,000',
+            suffix: '/ month',
+            badge: 'MOST POPULAR',
+            featured: true,
+            features: ['Unlimited High-Speed PPPoE', 'Smooth 4K, Zoom & Gaming', '99.8% Uptime SLA', 'Priority WhatsApp Support']
+          },
+          {
+            name: 'Kichwa Hotspot Vouchers',
+            price: 'From KSh 20',
+            suffix: '/ pass',
+            badge: 'Bonga Points',
+            featured: false,
+            features: ['Instant M-Pesa STK Push', 'Hourly, Daily & Weekly passes', 'Earn Bonga Points on every buy', 'Redeem points for free Wi-Fi']
+          }
+        ]
+      },
+      care: {
+        pillar: 'Kichwa Care — Device Repair',
+        cards: [
+          {
+            name: 'Express Diagnostics & Port',
+            price: 'From KSh 1,500',
+            suffix: '/ fix',
+            badge: 'Same-Day',
+            featured: false,
+            features: ['Charging port replacement', 'Battery & speaker fixes', 'Free basic diagnostic check', '30-day workmanship warranty']
+          },
+          {
+            name: 'Pro Screen & Display Fix',
+            price: 'From KSh 3,500',
+            suffix: '/ screen',
+            badge: 'GENUINE PARTS',
+            featured: true,
+            features: ['iPhone, Samsung, Tecno & Infinix', 'Original/OLED display options', 'Ready in 1–3 hours', '90-day screen warranty']
+          },
+          {
+            name: 'Kichwa Care Annual Plan',
+            price: 'KSh 4,500',
+            suffix: '/ year',
+            badge: 'Device Cover',
+            featured: false,
+            features: ['Priority laptop & phone servicing', '20% off all spare parts', 'Free annual thermal cleaning', 'Software & OS optimization']
+          }
+        ]
+      },
+      gaming: {
+        pillar: 'MadCity Gaming — Consoles & Trade-In',
+        cards: [
+          {
+            name: 'Controllers & Accessories',
+            price: 'From KSh 3,800',
+            suffix: '/ item',
+            badge: 'Original Gear',
+            featured: false,
+            features: ['PS4 DualShock & PS5 DualSense', 'Gaming headsets & charging docks', 'Controller stick-drift repair', 'Tested in-store before pickup']
+          },
+          {
+            name: 'Console Trade-In & Upgrade',
+            price: 'Custom Top-Up',
+            suffix: 'in KSh',
+            badge: 'BEST VALUE',
+            featured: true,
+            features: ['Swap PS4 Slim/Pro → PS5', 'Instant 10-min console valuation', 'Zero-stress data transfer', 'Backed by MadCity warranty']
+          },
+          {
+            name: 'Pro Gaming Bundle',
+            price: 'From KSh 38,000',
+            suffix: '/ bundle',
+            badge: 'Ready to Play',
+            featured: false,
+            features: ['Pre-owned or brand-new console', '2 Original Controllers included', 'Pre-loaded starter titles', 'Free HDMI & power setup']
+          }
+        ]
+      },
+      b2b: {
+        pillar: 'Business ICT — B2B Networking',
+        cards: [
+          {
+            name: 'Office LAN & MikroTik Setup',
+            price: 'From KSh 15,000',
+            suffix: '/ setup',
+            badge: 'SME Ready',
+            featured: false,
+            features: ['MikroTik router configuration', 'Structured Cat6 LAN cabling', 'Staff & Guest VLAN separation', 'Bandwidth & firewall control']
+          },
+          {
+            name: 'Institutional Wi-Fi & Hotspot',
+            price: 'From KSh 45,000',
+            suffix: '/ project',
+            badge: 'MOST POPULAR',
+            featured: true,
+            features: ['Hospitals, schools & apartments', 'Point-to-Point wireless links', 'Automated M-Pesa billing portal', 'Dedicated SLA engineering']
+          },
+          {
+            name: 'Managed ICT Retainer',
+            price: 'KSh 12,000',
+            suffix: '/ month',
+            badge: '24/7 Care',
+            featured: false,
+            features: ['Remote network monitoring', 'Monthly on-site maintenance', 'PC & printer troubleshooting', 'Priority emergency dispatch']
+          }
+        ]
+      }
+    };
+
+    // 2. Work / Case Studies Data
+    const workData = [
+      {
+        title: 'Institutional Hospital Wi-Fi Rollout',
+        category: 'b2b',
+        tag: 'B2B ICT',
+        metric: '100% Ward Coverage',
+        gradient: 'from-kichwa-dark to-slate-800 text-white',
+        desc: 'Designed and deployed a dual-band MikroTik & UniFi network across 3 floors for seamless electronic medical records and guest access.'
+      },
+      {
+        title: 'Long-Range Wireless Point-to-Point Link',
+        category: 'wifi',
+        tag: 'Wi-Fi & Fiber',
+        metric: '4.2 km Stable Link',
+        gradient: 'from-kichwa to-kichwa-forest text-white',
+        desc: 'Connected a warehouse and main office in Embakasi using high-gain directional antennas delivering 99.8% uptime.'
+      },
+      {
+        title: 'Express Screen & Charging Port Restoration',
+        category: 'repairs',
+        tag: 'Device Repairs',
+        metric: '90-Min Turnaround',
+        gradient: 'from-kichwa-mint to-white text-kichwa-dark',
+        desc: 'Restored a shattered flagship OLED screen and damaged USB-C charging assembly with genuine parts and zero data loss.'
+      },
+      {
+        title: 'MadCity Gaming Trade-In & Lounge Setup',
+        category: 'gaming',
+        tag: 'Gaming',
+        metric: '6 Consoles Deployed',
+        gradient: 'from-slate-900 to-emerald-950 text-white',
+        desc: 'Supplied tested PS5 & PS4 Pro stations, original DualSense controllers, and high-speed LAN wiring for a local Nairobi gaming lounge.'
+      },
+      {
+        title: 'Apartment Hotspot & Bonga Points System',
+        category: 'wifi',
+        tag: 'Wi-Fi & Fiber',
+        metric: '180+ Active Tenants',
+        gradient: 'from-emerald-50 to-slate-100 text-kichwa-dark',
+        desc: 'Rolled out automated M-Pesa hotspot vouchers with Bonga Points loyalty rewards for a residential block off Catherine Ndereba Rd.'
+      },
+      {
+        title: 'Corporate Laptop Fleet Overhaul',
+        category: 'repairs',
+        tag: 'Device Repairs',
+        metric: '18 Laptops Upgraded',
+        gradient: 'from-white to-kichwa-mint text-kichwa-dark',
+        desc: 'Completed NVMe SSD upgrades, thermal repasting, and OS tuning for a Nairobi logistics team under a Kichwa Care plan.'
+      }
+    ];
+
+    // 3. SPA Navigation
+    function navigateTo(viewName) {
+      document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
+      const target = document.getElementById(`view-${viewName}`);
+      if (target) target.classList.add('active');
+
+      // Update Desktop Nav
+      document.querySelectorAll('.nav-link').forEach(btn => {
+        const active = btn.getAttribute('data-nav') === viewName;
+        btn.className = active
+          ? 'nav-link px-4 py-1.5 rounded-full text-sm font-semibold transition-all text-kichwa-dark bg-white shadow-sm'
+          : 'nav-link px-4 py-1.5 rounded-full text-sm font-medium transition-all text-slate-600 hover:text-kichwa-dark';
+      });
+
+      // Update Mobile Nav
+      document.querySelectorAll('.mobile-nav-link').forEach(btn => {
+        const active = btn.getAttribute('data-nav-mobile') === viewName;
+        btn.className = active
+          ? 'mobile-nav-link block w-full text-left px-4 py-3 rounded-xl text-base font-semibold bg-kichwa-mint text-kichwa-forest'
+          : 'mobile-nav-link block w-full text-left px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50';
+      });
+
+      // Close mobile menu if open
+      const drawer = document.getElementById('mobile-drawer');
+      if (!drawer.classList.contains('hidden')) toggleMobileMenu();
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function jumpToServiceTab(tabKey) {
+      navigateTo('services');
+      switchServiceTab(tabKey);
+    }
+
+    // 4. Mobile Menu Toggle
+    function toggleMobileMenu() {
+      document.getElementById('mobile-drawer').classList.toggle('hidden');
+      document.getElementById('menu-icon-open').classList.toggle('hidden');
+      document.getElementById('menu-icon-close').classList.toggle('hidden');
+    }
+
+    // 5. Render Services Tabs & Cards
+    function switchServiceTab(tabKey) {
+      document.querySelectorAll('.service-tab').forEach(btn => {
+        const active = btn.getAttribute('data-tab') === tabKey;
+        btn.className = active
+          ? 'service-tab px-5 py-2.5 rounded-full text-sm font-semibold bg-kichwa text-white shadow-sm transition-all'
+          : 'service-tab px-5 py-2.5 rounded-full text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all';
+      });
+
+      const data = servicesData[tabKey];
+      const grid = document.getElementById('service-cards-grid');
+      if (!data || !grid) return;
+
+      grid.innerHTML = data.cards.map(card => `
+        <div class="bento-card rounded-bento p-7 flex flex-col justify-between relative ${card.featured ? 'bg-kichwa-dark text-white border border-slate-800 shadow-xl' : 'bg-white text-kichwa-dark border border-slate-200'}">
+          ${card.featured ? `<span class="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-kichwa text-white text-[11px] font-bold tracking-wide">${card.badge}</span>` : `<span class="inline-block w-fit px-3 py-1 rounded-full bg-kichwa-mint text-kichwa-forest text-[11px] font-bold mb-3">${card.badge}</span>`}
+          <div>
+            <h3 class="text-xl font-bold ${card.featured ? 'text-white mt-2' : 'text-kichwa-dark'}">${card.name}</h3>
+            <div class="mt-4 flex items-baseline gap-1">
+              <span class="font-display text-3xl font-bold ${card.featured ? 'text-kichwa' : 'text-kichwa-dark'}">${card.price}</span>
+              <span class="text-xs ${card.featured ? 'text-slate-400' : 'text-slate-500'}">${card.suffix}</span>
+            </div>
+            <ul class="mt-6 space-y-2.5 text-sm ${card.featured ? 'text-slate-300' : 'text-slate-600'}">
+              ${card.features.map(f => `<li class="flex items-start gap-2"><span class="text-kichwa font-bold">✓</span><span>${f}</span></li>`).join('')}
+            </ul>
+          </div>
+          <button onclick="openBookingDrawer('${data.pillar}', '${card.name}')" class="mt-8 w-full py-3 rounded-full font-semibold text-sm transition-all active:scale-95 ${card.featured ? 'bg-kichwa hover:bg-kichwa-hover text-white shadow-md' : 'border border-slate-300 text-kichwa-dark hover:bg-kichwa-dark hover:text-white'}">
+            Book ${card.name.split(' ')[0]} →
+          </button>
+        </div>
+      `).join('');
+    }
+
+    // 6. FAQ Accordion
+    function toggleAccordion(btn) {
+      const item = btn.closest('.accordion-item');
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.accordion-item').forEach(el => el.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    }
+
+    // 7. Work / Case Studies Filtering
+    function filterWork(category) {
+      document.querySelectorAll('.filter-chip').forEach(chip => {
+        const active = chip.getAttribute('data-filter') === category;
+        chip.setAttribute('aria-pressed', String(active));
+        chip.className = active
+          ? 'filter-chip px-4 py-2 rounded-full text-xs font-semibold bg-kichwa-dark text-white transition-all'
+          : 'filter-chip px-4 py-2 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all';
+      });
+
+      const grid = document.getElementById('work-grid');
+      const resultCount = document.getElementById('work-result-count');
+      const items = category === 'all' ? workData : workData.filter(w => w.category === category);
+      if (!grid) return;
+
+      if (resultCount) {
+        resultCount.textContent = `Showing ${items.length} ${items.length === 1 ? 'project' : 'projects'}`;
+      }
+
+      grid.innerHTML = items.map((item, index) => `
+        <article class="bento-card bg-white border border-slate-200 rounded-bento overflow-hidden flex flex-col justify-between">
+          <div class="min-h-44 bg-gradient-to-br ${item.gradient} p-6 flex flex-col justify-between">
+            <span class="inline-block w-fit px-3 py-1 rounded-full text-[11px] font-bold bg-white/90 text-kichwa-dark">${item.tag}</span>
+            <p class="font-display text-2xl sm:text-3xl font-bold tracking-tight">${item.metric}</p>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <p class="text-[10px] font-bold uppercase tracking-widest text-kichwa mb-2">Project highlight</p>
+              <h2 id="work-project-${index}" class="font-display text-lg font-bold text-kichwa-dark">${item.title}</h2>
+              <p class="text-sm text-slate-600 mt-3 leading-relaxed">${item.desc}</p>
+            </div>
+            <button type="button" aria-label="Request a project similar to ${item.title}" onclick="openBookingDrawer('Similar to ${item.tag}', '${item.title}')" class="mt-6 text-sm font-semibold text-kichwa hover:text-kichwa-forest inline-flex items-center gap-1 w-fit">
+              Request similar service <span>→</span>
+            </button>
+          </div>
+        </article>
+      `).join('') || '<p class="col-span-full rounded-2xl border border-dashed border-slate-300 p-8 text-center text-sm text-slate-600">No projects in this category yet.</p>';
+    }
+
+    // 8. Slide-Over Booking Drawer
+    function openBookingDrawer(pillar, packageName) {
+      const select = document.getElementById('drawer-service-select');
+      const pkgInput = document.getElementById('drawer-package-input');
+      if (pillar && select) {
+        for (let opt of select.options) {
+          if (opt.value === pillar) select.value = pillar;
+        }
+      }
+      if (pkgInput) pkgInput.value = packageName || 'General Inquiry';
+      document.getElementById('booking-drawer').classList.remove('hidden');
+    }
+
+    function closeBookingDrawer() {
+      document.getElementById('booking-drawer').classList.add('hidden');
+    }
+
+    // 9. Forms
+    function handleFormSubmit(e, formId, successId) {
+      e.preventDefault();
+      document.getElementById(formId).classList.add('hidden');
+      document.getElementById(successId).classList.remove('hidden');
+    }
+
+    function resetForm(formId, successId) {
+      const form = document.getElementById(formId);
+      form.reset();
+      form.classList.remove('hidden');
+      document.getElementById(successId).classList.add('hidden');
+    }
+
+    // 10. Floating WhatsApp / Quick-Chat Widget
+    function toggleQuickChat() {
+      document.getElementById('quick-chat-box').classList.toggle('hidden');
+    }
+
+    function showChatReply(topic) {
+      const bubble = document.getElementById('chat-reply-bubble');
+      const replies = {
+        wifi: '📶 <strong>Kichwa WiFi Coverage:</strong> We cover Embakasi, Catherine Ndereba Rd, and surrounding estates with 24-hour PPPoE & hotspot setup. Tap WhatsApp below with your apartment name!',
+        repair: '🔧 <strong>Kichwa Care Quotes:</strong> Same-day screen replacements start from KSh 3,500 and charging ports from KSh 1,500. Send us your phone/laptop model on WhatsApp!',
+        gaming: '🎮 <strong>MadCity Trade-Ins:</strong> Bring your PS4, PS5, Xbox, or controller to our Embakasi shop for a 10-minute valuation and instant upgrade!'
+      };
+      bubble.innerHTML = replies[topic] || replies.wifi;
+    }
+
+    // Initialize Dynamic Grids
+    window.addEventListener('DOMContentLoaded', () => {
+      switchServiceTab('wifi');
+      filterWork('all');
+    });
   </script>
 </body>
 </html>
